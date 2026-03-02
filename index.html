@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration | Tech Summit 2026</title>
+    <style>
+        /* CSS: Basic Styling for Readability */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        header, section, footer {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1, h2 { color: #2c3e50; }
+        fieldset {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        legend {
+            font-weight: bold;
+            padding: 0 10px;
+        }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+        .radio-group { display: flex; gap: 15px; align-items: center; }
+        .btn-container { display: flex; gap: 10px; margin-top: 20px; }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn-submit { background-color: #27ae60; color: white; }
+        .btn-reset { background-color: #e74c3c; color: white; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        table, th, td { border: 1px solid #ddd; }
+        th, td { padding: 12px; text-align: left; }
+        th { background-color: #f8f9fa; }
+        footer { text-align: center; font-size: 0.9em; color: #666; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Future Tech Workshop 2026</h1>
+        <p>Join us for an intensive one-day session on Artificial Intelligence and Web Development trends. Perfect for students and professionals looking to stay ahead of the curve.</p>
+    </header>
+
+    <section id="event-info">
+        <h2>Event Details</h2>
+        <ul>
+            <li><strong>Date:</strong> October 15, 2026</li>
+            <li><strong>Time:</strong> 10:00 AM - 4:00 PM</li>
+            <li><strong>Venue:</strong> Innovation Hub, Downtown Campus</li>
+            <li><strong>Organizer:</strong> Global Tech Community</li>
+        </ul>
+    </section>
+
+    <section id="registration">
+        <h2>Registration Form</h2>
+        <form id="regForm">
+            <fieldset>
+                <legend>Personal Information</legend>
+                <div class="form-group">
+                    <label for="fullName">Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob">
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="radio-group">
+                        <input type="radio" id="male" name="gender" value="Male"> <label for="male">Male</label>
+                        <input type="radio" id="female" name="gender" value="Female"> <label for="female">Female</label>
+                        <input type="radio" id="other" name="gender" value="Other"> <label for="other">Other</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Event Selection</legend>
+                <div class="form-group">
+                    <label for="eventSelect">Select Workshop</label>
+                    <select id="eventSelect" name="eventSelect">
+                        <option value="AI Basics">AI Basics</option>
+                        <option value="Advanced JS">Advanced JavaScript</option>
+                        <option value="UI/UX Design">UI/UX Design</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mode of Participation</label>
+                    <div class="radio-group">
+                        <input type="radio" id="online" name="mode" value="Online"> <label for="online">Online</label>
+                        <input type="radio" id="offline" name="mode" value="Offline"> <label for="offline">Offline</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Additional Details</legend>
+                <div class="form-group">
+                    <label for="orgName">College / Company Name</label>
+                    <input type="text" id="orgName" name="orgName">
+                </div>
+                <div class="form-group">
+                    <label for="idProof">Upload ID Proof</label>
+                    <input type="file" id="idProof" name="idProof">
+                </div>
+                <div class="form-group">
+                    <label for="comments">Comments / Expectations</label>
+                    <textarea id="comments" name="comments" rows="3"></textarea>
+                </div>
+            </fieldset>
+
+            <div class="form-group">
+                <input type="checkbox" id="confirm" required>
+                <label style="display:inline" for="confirm">I confirm that the above details are correct.</label>
+            </div>
+
+            <div class="btn-container">
+                <button type="submit" class="btn-submit">Submit Registration</button>
+                <button type="reset" class="btn-reset">Reset Form</button>
+            </div>
+        </form>
+    </section>
+
+    <section id="participants">
+        <h2>Registered Participants</h2>
+        <table id="participantTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Event</th>
+                    <th>Mode</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>John Doe</td>
+                    <td>john@example.com</td>
+                    <td>+123456789</td>
+                    <td>AI Basics</td>
+                    <td>Offline</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer>
+        <p>Questions? Contact us at: <strong>helpdesk@techsummit.com</strong> | Phone: +1 800 555 0199</p>
+        <p>&copy; 2026 Future Tech Workshop. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // JS: Simple Alert on Submit (Placeholder for Level 2)
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Thank you for registering! (Dynamic table update coming in Level 2)");
+        });
+    </script>
+</body>
+</html>
